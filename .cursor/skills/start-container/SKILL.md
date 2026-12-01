@@ -1,8 +1,8 @@
 ---
 name: start-container
 description: >-
-  Starts Fraudebot backend Docker containers for the current Cursor Agent
-  worktree when they are stopped or missing. Use when the user runs
+  Starts Fraudebot backend Docker containers for the current agent worktree
+  (Cursor or Grok CLI) when they are stopped or missing. Use when the user runs
   /start-container, asks to start the worktree container, turn the API back
   on, or needs php artisan test inside the worktree stack after containers
   were shut down. Also use when create-worktree finished without starting

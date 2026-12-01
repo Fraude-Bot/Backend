@@ -12,11 +12,15 @@ try:
 except json.JSONDecodeError:
     data = {}
 command = data.get("command")
+if not isinstance(command, str):
+    tool_input = data.get("toolInput") or data.get("tool_input") or {}
+    if isinstance(tool_input, dict):
+        command = tool_input.get("command")
 print(command if isinstance(command, str) else "")
 ')"
 
 allow() {
-  printf '%s\n' '{ "permission": "allow" }'
+  printf '%s\n' '{ "decision": "allow", "permission": "allow" }'
   exit 0
 }
 

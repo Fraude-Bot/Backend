@@ -20,9 +20,24 @@ fi
 parsed="$(python3 -c '
 import json, sys
 data = json.load(sys.stdin)
-event = str(data.get("hook_event_name") or "")
-conv = str(data.get("conversation_id") or "")
-gen = str(data.get("generation_id") or "")
+raw_event = str(data.get("hook_event_name") or data.get("hookEventName") or "")
+event = raw_event
+if raw_event in ("PostToolUse", "post_tool_use"):
+    event = "afterFileEdit"
+elif raw_event in ("Stop", "stop"):
+    event = "stop"
+conv = str(
+    data.get("conversation_id")
+    or data.get("sessionId")
+    or data.get("session_id")
+    or ""
+)
+gen = str(
+    data.get("generation_id")
+    or data.get("promptId")
+    or data.get("prompt_id")
+    or ""
+)
 paths = []
 file_path = data.get("file_path")
 if isinstance(file_path, str):
@@ -30,6 +45,16 @@ if isinstance(file_path, str):
 modified = data.get("modified_files")
 if isinstance(modified, list):
     paths.extend(str(path) for path in modified)
+tool_input = data.get("toolInput") or data.get("tool_input") or {}
+if isinstance(tool_input, dict):
+    for key in ("file_path", "path", "filePath"):
+        val = tool_input.get(key)
+        if isinstance(val, str):
+            paths.append(val)
+    for key in ("file_paths", "paths"):
+        val = tool_input.get(key)
+        if isinstance(val, list):
+            paths.extend(str(path) for path in val)
 php = any(path.lower().endswith(".php") for path in paths)
 print(event)
 print(conv)

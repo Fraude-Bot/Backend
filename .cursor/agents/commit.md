@@ -66,9 +66,12 @@ Append a second `-m` with `Co-Authored-By: …` using the row that matches **you
 
 | Model | Co-Authored-By |
 |-------|----------------|
-| Grok 4.7 | `Cursor Grok 4.7 <cursoragent@cursor.com>` |
-| Grok 4.6 | `Cursor Grok 4.6 <cursoragent@cursor.com>` |
-| Grok 4.5 | `Cursor Grok 4.5 <cursoragent@cursor.com>` |
+| Grok 4.7 (Cursor) | `Cursor Grok 4.7 <cursoragent@cursor.com>` |
+| Grok 4.6 (Cursor) | `Cursor Grok 4.6 <cursoragent@cursor.com>` |
+| Grok 4.5 (Cursor) | `Cursor Grok 4.5 <cursoragent@cursor.com>` |
+| Grok 4.7 (Grok CLI) | `Grok 4.7 <noreply@x.ai>` |
+| Grok 4.6 (Grok CLI) | `Grok 4.6 <noreply@x.ai>` |
+| Grok 4.5 (Grok CLI) | `Grok 4.5 <noreply@x.ai>` |
 | Composer 2.5 | `Cursor Composer 2.5 <cursoragent@cursor.com>` |
 | Claude Opus 4.6 | `Claude Opus 4.6 <noreply@anthropic.com>` |
 | Claude Sonnet 4.6 | `Claude Sonnet 4.6 <noreply@anthropic.com>` |

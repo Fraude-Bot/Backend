@@ -19,6 +19,41 @@
         "matcher": "start-worktree",
         "timeout": 30
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|StrReplace|write_file|search_replace|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".cursor/hooks/pint-on-stop.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".cursor/hooks/pint-on-stop.sh",
+            "timeout": 180
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Shell|run_terminal_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".cursor/hooks/reattach-db-network.sh",
+            "timeout": 30
+          }
+        ]
+      }
     ]
   }
 }
